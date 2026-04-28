@@ -1,0 +1,73 @@
+@use "../utils/variables" as *;
+@use "../utils/mixins" as *;
+
+.button,
+.icon-button,
+.fab {
+    @include button-reset;
+}
+
+.button {
+    padding: 0.95rem 1.3rem;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    font-weight: 700;
+    transition: transform $transition-base, background $transition-base, color $transition-base, box-shadow $transition-base;
+}
+
+.button:hover,
+.icon-button:hover,
+.fab:hover {
+    transform: translateY(-1px);
+}
+
+.button--accent {
+    color: #fffef8;
+    background: var(--accent-color);
+    box-shadow: 0 8px 18px rgba(255, 163, 18, 0.28);
+}
+
+.button--ghost {
+    color: var(--text-color);
+    background: var(--accent-soft);
+}
+
+.icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    font-size: 0.95rem;
+    font-weight: 700;
+    background: rgba(255, 248, 232, 0.95);
+    color: var(--muted-color);
+}
+
+.icon-button--delete {
+    color: var(--danger-color);
+}
+
+.fab {
+    position: fixed;
+    right: clamp(1rem, 4vw, 2rem);
+    bottom: clamp(1rem, 4vw, 2rem);
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    width: 3.9rem;
+    height: 3.9rem;
+    border-radius: 1.2rem;
+    color: #fffdf6;
+    font-size: 2rem;
+    font-weight: 700;
+    background: #ffa312;
+    box-shadow: 0 10px 22px rgba(255, 163, 18, 0.42);
+}
+
+@include respond(mobile) {
+    .fab {
+        right: 1.1rem;
+        bottom: 1.15rem;
+    }
+}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TDT Web | Lab 4</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dist/css/main.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="hero">
+            <div class="hero__status">
+                <span class="hero__status-text">Open tasks</span>
+                <strong class="hero__status-value" id="activeCounter">0</strong>
+            </div>
+
+            <div class="hero__main">
+                <h1 class="hero__title">ToDoTime</h1>
+                <div class="hero__logo-wrap">
+                    <img class="hero__logo" src="ic_launcher-playstore.png" alt="Логотип TDT">
+                </div>
+            </div>
+
+            <div class="hero__controls">
+                <label class="search-field" for="searchInput">
+                    <span class="search-field__label">Поиск</span>
+                    <input class="search-field__input" id="searchInput" type="search" placeholder="Найти задачу по названию">
+                </label>
+            </div>
+        </header>
+
+        <main class="board">
+            <section class="task-panel">
+                <div class="task-panel__header">
+                    <div>
+                        <span class="task-panel__eyebrow">Today</span>
+                        <h2 class="task-panel__title">Открытые задачи</h2>
+                    </div>
+                </div>
+
+                <ul class="task-list" id="activeTaskList" aria-live="polite"></ul>
+                <div class="empty-state empty-state--hidden" id="activeEmptyState">
+                    <p class="empty-state__title">Активные задачи не найдены</p>
+                    <p class="empty-state__text">Добавь новую задачу или измени строку поиска.</p>
+                </div>
+            </section>
+
+            <aside class="task-panel task-panel--completed" id="completedPanel">
+                <div class="task-panel__header">
+                    <div>
+                        <span class="task-panel__eyebrow">Archive</span>
+                        <h2 class="task-panel__title">Завершённые</h2>
+                    </div>
+                    <p class="task-panel__hint">Выполненные задачи остаются отдельно.</p>
+                </div>
+
+                <ul class="task-list task-list--completed" id="completedTaskList" aria-live="polite"></ul>
+                <div class="empty-state empty-state--hidden" id="completedEmptyState">
+                    <p class="empty-state__title">Пока нет завершённых задач</p>
+                    <p class="empty-state__text">Отметь любую карточку как выполненную, чтобы она появилась здесь.</p>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <button class="fab" id="openTaskModal" type="button" aria-label="Добавить задачу">+</button>
+
+    <div class="modal modal--hidden" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal__overlay" data-close-modal></div>
+        <div class="modal__dialog">
+            <button class="modal__close" type="button" data-close-modal aria-label="Закрыть модальное окно">×</button>
+
+            <div class="modal__header">
+                <span class="modal__eyebrow">TDT Editor</span>
+                <h2 class="modal__title" id="modalTitle">Новая задача</h2>
+                <p class="modal__text">Добавь короткое название и тег, чтобы карточка выглядела как в приложении.</p>
+            </div>
+
+            <form class="task-form" id="taskForm">
+                <input id="taskId" type="hidden">
+
+                <label class="task-form__field" for="taskTitle">
+                    <span class="task-form__label">Название задачи</span>
+                    <input class="task-form__input" id="taskTitle" name="title" type="text" maxlength="80" placeholder="Например, продумать адаптив под mobile" required>
+                </label>
+
+                <label class="task-form__field" for="taskTag">
+                    <span class="task-form__label">Тег</span>
+                    <input class="task-form__input" id="taskTag" name="tag" type="text" maxlength="24" placeholder="Например, Craft">
+                </label>
+
+                <p class="task-form__error task-form__error--hidden" id="formError" role="alert"></p>
+
+                <div class="task-form__actions">
+                    <button class="button button--ghost" type="button" data-close-modal>Отмена</button>
+                    <button class="button button--accent" type="submit" id="submitTaskButton">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <template id="taskTemplate">
+        <li class="task-card">
+            <label class="task-card__checkbox">
+                <input class="task-card__checkbox-input" type="checkbox">
+                <span class="task-card__checkbox-box"></span>
+            </label>
+
+            <div class="task-card__content">
+                <h3 class="task-card__title"></h3>
+                <span class="task-card__tag"></span>
+            </div>
+
+            <div class="task-card__actions">
+                <button class="icon-button icon-button--edit" type="button" aria-label="Редактировать задачу">✎</button>
+                <button class="icon-button icon-button--delete" type="button" aria-label="Удалить задачу">×</button>
+            </div>
+        </li>
+    </template>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>

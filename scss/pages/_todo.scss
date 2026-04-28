@@ -1,0 +1,146 @@
+@use "../utils/mixins" as *;
+
+.hero {
+    padding: 0.35rem 0.15rem 0.95rem;
+}
+
+.hero__status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 1.2rem;
+}
+
+.hero__status-text {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.hero__status-value {
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.hero__main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.55rem;
+}
+
+.hero__title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+}
+
+.hero__logo-wrap {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1rem;
+    background: #3b120a;
+}
+
+.hero__logo {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.8rem;
+    image-rendering: pixelated;
+}
+
+.hero__controls {
+    margin-top: 0.85rem;
+}
+
+.search-field {
+    display: grid;
+    gap: 0.3rem;
+}
+
+.search-field__label {
+    color: var(--muted-color);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.search-field__input {
+    width: 100%;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    background: rgba(255, 248, 232, 0.92);
+}
+
+.task-panel {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.task-panel--hidden {
+    display: none;
+}
+
+.task-panel__header {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.8rem;
+    align-items: start;
+    padding: 0.15rem 0.1rem;
+}
+
+.task-panel__eyebrow {
+    color: var(--accent-strong);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.task-panel__title {
+    margin-top: 0.2rem;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.task-panel__hint {
+    max-width: 11rem;
+    color: var(--muted-color);
+    font-size: 0.74rem;
+    line-height: 1.35;
+    text-align: right;
+}
+
+.task-panel--completed {
+    margin-top: 0;
+    padding-top: 0.2rem;
+}
+
+@include respond(tablet) {
+    .hero {
+        padding-bottom: 0.75rem;
+    }
+
+    .task-panel__hint {
+        max-width: 8.5rem;
+    }
+}
+
+@include respond(mobile) {
+    .hero__title {
+        font-size: 1.85rem;
+    }
+
+    .task-panel__header {
+        align-items: start;
+    }
+
+    .task-panel__hint {
+        max-width: 7rem;
+    }
+}

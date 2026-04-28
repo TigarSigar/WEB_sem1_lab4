@@ -1,0 +1,103 @@
+@use "../utils/variables" as *;
+@use "../utils/mixins" as *;
+
+.task-list {
+    display: grid;
+    gap: 0.95rem;
+}
+
+.task-card {
+    @include panel;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.9rem;
+    align-items: start;
+    padding: 1.15rem 1rem;
+    background: var(--panel-color);
+}
+
+.task-card--completed {
+    opacity: 0.86;
+}
+
+.task-card--completed .task-card__title {
+    text-decoration: line-through;
+    color: var(--muted-color);
+}
+
+.task-card__checkbox {
+    position: relative;
+    display: inline-flex;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+}
+
+.task-card__checkbox-input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.task-card__checkbox-box {
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--border-color);
+    border-radius: 0.22rem;
+    background: transparent;
+}
+
+.task-card__checkbox-input:checked + .task-card__checkbox-box {
+    background: var(--accent-color);
+    border-color: #e9ac43;
+}
+
+.task-card__content {
+    min-width: 0;
+}
+
+.task-card__title {
+    font-size: clamp(1.02rem, 3vw, 1.18rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+}
+
+.task-card__tag {
+    display: inline-flex;
+    margin-top: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.6rem;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.task-card__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    align-items: flex-end;
+    opacity: 0.48;
+    transition: opacity $transition-base;
+}
+
+.task-card:hover .task-card__actions,
+.task-card:focus-within .task-card__actions {
+    opacity: 1;
+}
+
+@include respond(mobile) {
+    .task-card {
+        gap: 0.8rem;
+        padding: 1rem 0.9rem 1rem 0.85rem;
+    }
+
+    .task-card__actions {
+        margin-top: 0.05rem;
+    }
+}

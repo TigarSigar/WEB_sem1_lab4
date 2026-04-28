@@ -1,0 +1,113 @@
+@use "../utils/variables" as *;
+@use "../utils/mixins" as *;
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+}
+
+.modal--hidden {
+    display: none;
+}
+
+.modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(92, 74, 35, 0.24);
+    backdrop-filter: blur(2px);
+}
+
+.modal__dialog {
+    @include panel($radius: $radius-lg, $shadow: $shadow-strong);
+    position: relative;
+    z-index: 1;
+    width: min(100%, 24rem);
+    padding: 1.25rem;
+    background: var(--panel-color);
+}
+
+.modal__close {
+    @include button-reset;
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    color: var(--muted-color);
+    background: rgba(255, 243, 211, 0.92);
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.modal__eyebrow {
+    display: inline-flex;
+    margin-bottom: 0.45rem;
+    color: var(--accent-strong);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.modal__title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.modal__text {
+    margin-top: 0.45rem;
+    color: var(--muted-color);
+    line-height: 1.5;
+}
+
+.task-form {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1.2rem;
+}
+
+.task-form__field {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.task-form__label {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.task-form__input {
+    padding: 0.95rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    background: var(--input-color);
+}
+
+.task-form__actions {
+    display: flex;
+    gap: 0.65rem;
+    justify-content: flex-end;
+}
+
+.task-form__error {
+    padding: 0.8rem 0.9rem;
+    border-radius: 1rem;
+    color: #8f2100;
+    background: rgba(255, 152, 122, 0.18);
+}
+
+.task-form__error--hidden {
+    display: none;
+}
+
+@include respond(mobile) {
+    .task-form__actions {
+        flex-direction: column-reverse;
+    }
+}

@@ -1,0 +1,50 @@
+@use "../utils/variables" as *;
+@use "../utils/mixins" as *;
+
+body {
+    min-height: 100vh;
+    font-family: $font-base;
+    color: var(--text-color);
+    background: var(--bg-top);
+    transition: background $transition-base, color $transition-base;
+}
+
+body.body-lock {
+    overflow: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+input {
+    color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(248, 214, 163, 0.95);
+    outline-offset: 3px;
+}
+
+.empty-state {
+    @include panel($radius: $radius-md);
+    padding: 1rem 1.1rem;
+    color: var(--muted-color);
+}
+
+.empty-state--hidden {
+    display: none;
+}
+
+.empty-state__title {
+    font-size: 0.98rem;
+    font-weight: 800;
+}
+
+.empty-state__text {
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}

@@ -1,0 +1,21 @@
+{
+  "name": "lab4-tdt-web",
+  "version": "1.0.0",
+  "description": "Lab 4: TDT Web ToDo on HTML, SCSS and Vanilla JS",
+  "scripts": {
+    "sass:dev": "sass --watch scss/main.scss dist/css/main.css",
+    "sass:prod": "sass --no-source-map scss/main.scss dist/css/main.css"
+  },
+  "keywords": [
+    "todo",
+    "scss",
+    "vanilla-js",
+    "lab4"
+  ],
+  "author": "Кононенко Е. С.",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "sass": "^1.99.0"
+  }
+}

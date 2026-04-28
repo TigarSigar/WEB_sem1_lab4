@@ -1,0 +1,32 @@
+@use "../utils/mixins" as *;
+
+.app-shell {
+    width: min(100%, 72rem);
+    margin: 0 auto;
+    padding: 1.2rem 1rem 5.75rem;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.75fr);
+    gap: 1.4rem;
+    align-items: start;
+    margin-top: 0.8rem;
+}
+
+@include respond(tablet) {
+    .app-shell {
+        width: min(100%, 42rem);
+    }
+
+    .board {
+        grid-template-columns: 1fr;
+    }
+}
+
+@include respond(mobile) {
+    .app-shell {
+        width: 100%;
+        padding-inline: 0.7rem;
+    }
+}

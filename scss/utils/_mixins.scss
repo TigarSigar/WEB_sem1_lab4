@@ -1,0 +1,29 @@
+@use "variables" as *;
+
+@mixin panel($radius: $radius-md, $shadow: $shadow-soft) {
+    border: 1px solid var(--border-color);
+    border-radius: $radius;
+    background: var(--panel-color);
+    box-shadow: $shadow;
+}
+
+@mixin button-reset {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+@mixin respond($breakpoint) {
+    @if $breakpoint == tablet {
+        @media (max-width: $breakpoint-tablet) {
+            @content;
+        }
+    }
+
+    @if $breakpoint == mobile {
+        @media (max-width: $breakpoint-mobile) {
+            @content;
+        }
+    }
+}
